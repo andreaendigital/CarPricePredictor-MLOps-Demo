@@ -3,15 +3,15 @@ class CarPriceAPI {
     USE_FAKE_DATA: false, // Connected to real Swagger API
     PRODUCTION_URL: "https://your-production-server.com",
     ENDPOINTS: {
-      CURRENT_PRICE: "/prediction/current-price",
-      FUTURE_PRICE: "/prediction/future-price",
-      PUBLISH_VEHICLE: "/vehicles/publish",
+      CURRENT_PRICE: "/precio_actual",
+      FUTURE_PRICE: "/prediccion_futura",
+      PUBLISH_VEHICLE: "/publicar_vehiculo",
     },
   };
 
   static get BASE_URL() {
     return window.location.hostname === "localhost"
-      ? "http://localhost:5004"
+      ? "http://localhost:5002"
       : CarPriceAPI.CONFIG.PRODUCTION_URL;
   }
 
