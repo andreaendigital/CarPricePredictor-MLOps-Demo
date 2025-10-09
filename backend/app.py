@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 import joblib
 import numpy as np
 import pandas as pd
@@ -7,6 +8,7 @@ import json
 import os
 
 app = Flask(__name__)
+CORS(app)  # Enable CORS for frontend connections
 
 # === Cargar modelo entrenado ===
 modelo = joblib.load("modelo/modelo.joblib")

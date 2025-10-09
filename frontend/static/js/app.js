@@ -10,7 +10,7 @@ class CarPriceAPI {
   };
 
   static get BASE_URL() {
-    return window.location.hostname === "localhost"
+    return (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
       ? "http://localhost:5002"
       : CarPriceAPI.CONFIG.PRODUCTION_URL;
   }
@@ -202,8 +202,7 @@ class CarPriceAPI {
 async function getCurrentValue() {
   try {
     const carData = CarPriceAPI.getFormData();
-    // Convert clean_title from number to string for API
-    carData.clean_title = carData.clean_title === 1 ? "Yes" : "No";
+    // Keep clean_title as number for backend API
     const response = await CarPriceAPI.makeRequest(
       CarPriceAPI.ENDPOINTS.CURRENT_PRICE,
       carData,
@@ -223,8 +222,7 @@ async function getCurrentValue() {
 async function getPredictions() {
   try {
     const carData = CarPriceAPI.getFormData();
-    // Convert clean_title from number to string for API
-    carData.clean_title = carData.clean_title === 1 ? "Yes" : "No";
+    // Keep clean_title as number for backend API
     // Add default months for future prediction
     carData.meses = 12;
 
@@ -248,8 +246,7 @@ async function getPredictions() {
 async function publishVehicle() {
   try {
     const carData = CarPriceAPI.getFormData();
-    // Convert clean_title from number back to string for API
-    carData.clean_title = carData.clean_title === 1 ? "Yes" : "No";
+    // Keep clean_title as number for backend API
     // Add a sample price for publishing
     carData.precio = 25000000;
 
