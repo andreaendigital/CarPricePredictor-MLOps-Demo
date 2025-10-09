@@ -53,15 +53,16 @@
                 <div class="form-group">
                     <label for="clean_title">Clean Title:</label>
                     <select id="clean_title" name="clean_title" required>
-                        <option value="Yes">Yes</option>
-                        <option value="No">No</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
                     </select>
                 </div>
             </div>
             
             <div class="button-row">
                 <button type="button" onclick="getCurrentValue()">Get Current Value</button>
-                <button type="button" onclick="getPredictions()">Get Price Prediction</button>
+                <button type="button" onclick="getPredictions()">Get Future Price (12 months)</button>
+                <button type="button" onclick="publishVehicle()" style="background: linear-gradient(135deg, #28a745, #20c997);">Publish Vehicle</button>
             </div>
         </form>
         
@@ -71,6 +72,8 @@
             <div id="currentValue"></div>
             <div id="predictions"></div>
         </div>
+        
+        <div id="publishResult" style="margin-top: 20px;"></div>
     </div>
 </div>
 {% endblock %}
