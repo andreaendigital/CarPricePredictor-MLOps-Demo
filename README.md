@@ -214,10 +214,27 @@ cd frontend && python3 app.py
 
 ## 🎉 Getting Started
 
+### Quick Start with Make Commands
+```bash
+# Start the complete development environment
+make run-dev
+
+# Run tests
+make test
+
+# Show available commands
+make help
+```
+
+### Manual Setup (Alternative)
 1. **Clone Repository**: `git clone [repository-url]`
 2. **Start Backend API**: `cd backend && python3 app.py` (Port 5002)
 3. **Start Frontend**: `cd frontend && python3 app.py` (Port 3000)
 4. **Access Application**: Visit `http://localhost:3000`
-5. **Optional - API Docs**: `cd backend && python3 app_swagger.py` then visit `http://localhost:5004/docs-menu`
+
+### 🌐 Access Points
+- **Web Application**: `http://localhost:3000`
+- **Backend API**: `http://localhost:5002`
+- **API Documentation**: `http://localhost:5004`
 
 **🚀 Ready for production deployment and enterprise integration!**

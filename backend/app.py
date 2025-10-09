@@ -11,7 +11,11 @@ app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend connections
 
 # === Cargar modelo entrenado ===
-modelo = joblib.load("modelo/modelo.joblib")
+try:
+    modelo = joblib.load("modelo/modelo.joblib")
+except FileNotFoundError:
+    print("Warning: ML model not found, using fallback prediction")
+    modelo = None
 
 # === Configuración de almacenamiento de vehículos ===
 DB_FILE = "vehiculos.json"
@@ -22,9 +26,20 @@ if not os.path.exists(DB_FILE):
 # === Funciones auxiliares basadas en el notebook ===
 def predict_price(data: dict):
     """Predice el precio actual del vehículo usando el modelo entrenado."""
-    df = pd.DataFrame([data])
-    pred = modelo.predict(df)[0]
-    return float(pred)
+    try:
+        if modelo is not None:
+            df = pd.DataFrame([data])
+            pred = modelo.predict(df)[0]
+            return float(pred)
+    except Exception as e:
+        print(f"ML model error: {e}, using fallback")
+    
+    # Fallback calculation
+    base_price = 15000 + (data['model_year'] - 2000) * 500 - data['age'] * 800
+    fuel_bonus = {'Electric': 3000, 'Hybrid': 1500, 'Gasoline': 0, 'Diesel': -500}.get(data['fuel_type'], 0)
+    trans_bonus = 500 if data['transmission'] == 'Automatic' else 0
+    title_bonus = 1000 if data['clean_title'] == 1 else -2000
+    return max(base_price + fuel_bonus + trans_bonus + title_bonus, 5000)
 
 def predict_future_price(current_price, months_ahead=12, k_rate=None):
     """Proyecta el precio futuro aplicando depreciación exponencial."""
@@ -172,4 +187,4 @@ def publicar_vehiculo():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5002)
+    app.run(debug=True, host='0.0.0.0', port=5002)

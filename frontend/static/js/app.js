@@ -10,9 +10,11 @@ class CarPriceAPI {
   };
 
   static get BASE_URL() {
-    return (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
-      ? "http://localhost:5002"
-      : CarPriceAPI.CONFIG.PRODUCTION_URL;
+    // Check if running in Docker (frontend container)
+    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+      return "http://localhost:5002";
+    }
+    return CarPriceAPI.CONFIG.PRODUCTION_URL;
   }
 
   static ENDPOINTS = {
