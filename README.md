@@ -214,16 +214,21 @@ cd frontend && python3 app.py
 
 ## 🎉 Getting Started
 
-### Quick Start with Make Commands
+### Quick Start Options
+
+#### Option 1: Local Services (Recommended)
 ```bash
-# Start the complete development environment
+# Start all services locally
+bash start-local.sh
+```
+
+#### Option 2: Docker Environment
+```bash
+# Start with Docker containers
 make run-dev
 
 # Run tests
 make test
-
-# Show available commands
-make help
 ```
 
 ### Manual Setup (Alternative)

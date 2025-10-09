@@ -3,7 +3,8 @@ from . import api_bp
 from logic.data_processor import get_current_value
 from logic.predictor import get_predictions
 
-@api_bp.route('/valoractual', methods=['POST'])
+
+@api_bp.route("/valoractual", methods=["POST"])
 def valoractual():
     """
     Get current market value
@@ -32,7 +33,8 @@ def valoractual():
     data = request.get_json()
     return jsonify(get_current_value(data))
 
-@api_bp.route('/predictions', methods=['POST'])
+
+@api_bp.route("/predictions", methods=["POST"])
 def predictions():
     """
     Get car price predictions

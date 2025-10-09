@@ -14,19 +14,20 @@ CORS(app)  # Enable CORS for all routes
 # Swagger API Configuration with Professional Styling
 api = Api(
     app,
-    version='1.0',
-    title='🚗 Car Price Prediction API',
-    description='## Professional ML-Powered Vehicle Valuation System\n\n**Enterprise-grade API** for accurate vehicle price predictions using advanced machine learning algorithms.\n\n### Key Features:\n- **Real-time Price Estimation** - Instant current market value assessment\n- **Future Price Forecasting** - AI-powered depreciation modeling\n- **Vehicle Listing Management** - Complete marketplace integration\n- **Professional ML Models** - XGBoost-powered predictions\n\n### Supported Vehicle Types:\n- **Fuel Types**: Gasoline, Diesel, Hybrid, Electric\n- **Transmissions**: Automatic, Manual\n- **Years**: 1990-2024\n\n---\n*Developed with precision for the automotive industry*',
-    doc='/docs/',
-    contact='Development Team',
-    contact_email='dev@carprice.com'
+    version="1.0",
+    title="🚗 Car Price Prediction API",
+    description="## Professional ML-Powered Vehicle Valuation System\n\n**Enterprise-grade API** for accurate vehicle price predictions using advanced machine learning algorithms.\n\n### Key Features:\n- **Real-time Price Estimation** - Instant current market value assessment\n- **Future Price Forecasting** - AI-powered depreciation modeling\n- **Vehicle Listing Management** - Complete marketplace integration\n- **Professional ML Models** - XGBoost-powered predictions\n\n### Supported Vehicle Types:\n- **Fuel Types**: Gasoline, Diesel, Hybrid, Electric\n- **Transmissions**: Automatic, Manual\n- **Years**: 1990-2024\n\n---\n*Developed with precision for the automotive industry*",
+    doc="/docs/",
+    contact="Development Team",
+    contact_email="dev@carprice.com",
 )
 
+
 # Professional Documentation Routes
-@app.route('/redoc')
+@app.route("/redoc")
 def redoc():
     """ReDoc - Professional dark theme documentation"""
-    return '''
+    return """
     <!DOCTYPE html>
     <html>
     <head>
@@ -64,12 +65,13 @@ def redoc():
         </script>
     </body>
     </html>
-    '''
+    """
 
-@app.route('/rapidoc')
+
+@app.route("/rapidoc")
 def rapidoc():
     """RapiDoc - Modern interactive documentation"""
-    return '''
+    return """
     <!DOCTYPE html>
     <html>
     <head>
@@ -96,12 +98,13 @@ def rapidoc():
         </rapi-doc>
     </body>
     </html>
-    '''
+    """
 
-@app.route('/elements')
+
+@app.route("/elements")
 def elements():
     """Stoplight Elements - Professional API documentation"""
-    return '''
+    return """
     <!DOCTYPE html>
     <html>
     <head>
@@ -120,12 +123,13 @@ def elements():
         <script src="https://unpkg.com/@stoplight/elements/web-components.min.js"></script>
     </body>
     </html>
-    '''
+    """
 
-@app.route('/scalar')
+
+@app.route("/scalar")
 def scalar():
     """Scalar - Modern beautiful API documentation"""
-    return '''
+    return """
     <!DOCTYPE html>
     <html>
     <head>
@@ -138,12 +142,13 @@ def scalar():
         <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
     </body>
     </html>
-    '''
+    """
 
-@app.route('/docs-menu')
+
+@app.route("/docs-menu")
 def docs_menu():
     """Documentation menu with all available options"""
-    return '''
+    return """
     <!DOCTYPE html>
     <html>
     <head>
@@ -216,16 +221,20 @@ def docs_menu():
         </div>
     </body>
     </html>
-    '''
+    """
+
 
 # Namespaces for organization
-ns_prediction = api.namespace('prediction', description='Vehicle price prediction operations')
-ns_vehicles = api.namespace('vehicles', description='Vehicle management operations')
+ns_prediction = api.namespace(
+    "prediction", description="Vehicle price prediction operations"
+)
+ns_vehicles = api.namespace("vehicles", description="Vehicle management operations")
 
 # === Load ML Model ===
 try:
     import warnings
-    warnings.filterwarnings('ignore')
+
+    warnings.filterwarnings("ignore")
     modelo = joblib.load("modelo/modelo.joblib")
     print("ML model loaded successfully")
 except Exception as e:
@@ -239,52 +248,128 @@ if not os.path.exists(DB_FILE):
         json.dump([], f)
 
 # === Data Models for Swagger ===
-vehicle_input_model = api.model('VehicleInput', {
-    'model_year': fields.Integer(required=True, description='Vehicle manufacturing year (1990-2024)', 
-                                min=1990, max=2024, example=2020),
-    'age': fields.Integer(required=True, description='Vehicle age in years (0-50)', 
-                         min=0, max=50, example=4),
-    'fuel_type': fields.String(required=True, description='Fuel type', 
-                              enum=['Gasoline', 'Diesel', 'Hybrid', 'Electric'], example='Gasoline'),
-    'transmission': fields.String(required=True, description='Transmission type', 
-                                 enum=['Automatic', 'Manual'], example='Automatic'),
-    'clean_title': fields.String(required=True, description='Clean title status', 
-                                enum=['Yes', 'No'], example='Yes')
-})
+vehicle_input_model = api.model(
+    "VehicleInput",
+    {
+        "model_year": fields.Integer(
+            required=True,
+            description="Vehicle manufacturing year (1990-2024)",
+            min=1990,
+            max=2024,
+            example=2020,
+        ),
+        "age": fields.Integer(
+            required=True,
+            description="Vehicle age in years (0-50)",
+            min=0,
+            max=50,
+            example=4,
+        ),
+        "fuel_type": fields.String(
+            required=True,
+            description="Fuel type",
+            enum=["Gasoline", "Diesel", "Hybrid", "Electric"],
+            example="Gasoline",
+        ),
+        "transmission": fields.String(
+            required=True,
+            description="Transmission type",
+            enum=["Automatic", "Manual"],
+            example="Automatic",
+        ),
+        "clean_title": fields.String(
+            required=True,
+            description="Clean title status",
+            enum=["Yes", "No"],
+            example="Yes",
+        ),
+    },
+)
 
-vehicle_listing_model = api.model('VehicleListing', {
-    'model_year': fields.Integer(required=True, description='Vehicle manufacturing year (1990-2024)', 
-                                min=1990, max=2024, example=2020),
-    'age': fields.Integer(required=True, description='Vehicle age in years (0-50)', 
-                         min=0, max=50, example=5),
-    'fuel_type': fields.String(required=True, description='Fuel type', 
-                              enum=['Gasoline', 'Diesel', 'Hybrid', 'Electric'], example='Gasoline'),
-    'transmission': fields.String(required=True, description='Transmission type', 
-                                 enum=['Automatic', 'Manual'], example='Automatic'),
-    'clean_title': fields.String(required=True, description='Clean title status', 
-                                enum=['Yes', 'No'], example='Yes'),
-    'precio': fields.Float(required=True, description='Listed price in local currency', example=25000000)
-})
+vehicle_listing_model = api.model(
+    "VehicleListing",
+    {
+        "model_year": fields.Integer(
+            required=True,
+            description="Vehicle manufacturing year (1990-2024)",
+            min=1990,
+            max=2024,
+            example=2020,
+        ),
+        "age": fields.Integer(
+            required=True,
+            description="Vehicle age in years (0-50)",
+            min=0,
+            max=50,
+            example=5,
+        ),
+        "fuel_type": fields.String(
+            required=True,
+            description="Fuel type",
+            enum=["Gasoline", "Diesel", "Hybrid", "Electric"],
+            example="Gasoline",
+        ),
+        "transmission": fields.String(
+            required=True,
+            description="Transmission type",
+            enum=["Automatic", "Manual"],
+            example="Automatic",
+        ),
+        "clean_title": fields.String(
+            required=True,
+            description="Clean title status",
+            enum=["Yes", "No"],
+            example="Yes",
+        ),
+        "precio": fields.Float(
+            required=True,
+            description="Listed price in local currency",
+            example=25000000,
+        ),
+    },
+)
 
-current_price_response = api.model('CurrentPriceResponse', {
-    'datos': fields.Nested(vehicle_input_model, description='Input vehicle data'),
-    'precio_actual_estimado': fields.Float(description='Estimated current price', example=15750.50)
-})
+current_price_response = api.model(
+    "CurrentPriceResponse",
+    {
+        "datos": fields.Nested(vehicle_input_model, description="Input vehicle data"),
+        "precio_actual_estimado": fields.Float(
+            description="Estimated current price", example=15750.50
+        ),
+    },
+)
 
-future_price_response = api.model('FuturePriceResponse', {
-    'datos': fields.Nested(vehicle_input_model, description='Input vehicle data'),
-    'meses': fields.Integer(description='Months ahead for prediction', example=24),
-    'precio_actual_estimado': fields.Float(description='Current estimated price', example=15750.50),
-    'precio_estimado_futuro': fields.Float(description='Future estimated price', example=12850.25)
-})
+future_price_response = api.model(
+    "FuturePriceResponse",
+    {
+        "datos": fields.Nested(vehicle_input_model, description="Input vehicle data"),
+        "meses": fields.Integer(description="Months ahead for prediction", example=24),
+        "precio_actual_estimado": fields.Float(
+            description="Current estimated price", example=15750.50
+        ),
+        "precio_estimado_futuro": fields.Float(
+            description="Future estimated price", example=12850.25
+        ),
+    },
+)
 
-vehicle_listing_response = api.model('VehicleListingResponse', {
-    'message': fields.String(description='Success message', example='Vehículo publicado con éxito'),
-    'vehiculo_id': fields.Integer(description='Generated vehicle ID', example=1),
-    'precio_publicado': fields.Float(description='Published price', example=25000000),
-    'precio_recomendado_modelo': fields.Float(description='ML model recommended price', example=22500000),
-    'datos': fields.Raw(description='Complete vehicle data with ID')
-})
+vehicle_listing_response = api.model(
+    "VehicleListingResponse",
+    {
+        "message": fields.String(
+            description="Success message", example="Vehículo publicado con éxito"
+        ),
+        "vehiculo_id": fields.Integer(description="Generated vehicle ID", example=1),
+        "precio_publicado": fields.Float(
+            description="Published price", example=25000000
+        ),
+        "precio_recomendado_modelo": fields.Float(
+            description="ML model recommended price", example=22500000
+        ),
+        "datos": fields.Raw(description="Complete vehicle data with ID"),
+    },
+)
+
 
 # === Business Logic Functions ===
 def predict_price(data: dict):
@@ -292,39 +377,41 @@ def predict_price(data: dict):
     try:
         if modelo is None:
             raise Exception("Model not loaded")
-        
+
         # Prepare data for ML model
         df = pd.DataFrame([data])
-        
+
         # Suppress sklearn warnings
         import warnings
+
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             pred = modelo.predict(df)[0]
-        
+
         return float(pred)
-        
+
     except Exception as e:
         print(f"ML prediction failed: {e}, using fallback calculation")
         # Fallback calculation based on vehicle characteristics
-        base_price = 15000 + (data['model_year'] - 2000) * 500 - data['age'] * 800
-        
+        base_price = 15000 + (data["model_year"] - 2000) * 500 - data["age"] * 800
+
         # Adjust for fuel type
         fuel_multiplier = {
-            'Electric': 1.3,
-            'Hybrid': 1.1, 
-            'Gasoline': 1.0,
-            'Diesel': 0.95
-        }.get(data['fuel_type'], 1.0)
-        
+            "Electric": 1.3,
+            "Hybrid": 1.1,
+            "Gasoline": 1.0,
+            "Diesel": 0.95,
+        }.get(data["fuel_type"], 1.0)
+
         # Adjust for transmission
-        trans_bonus = 500 if data['transmission'] == 'Automatic' else 0
-        
+        trans_bonus = 500 if data["transmission"] == "Automatic" else 0
+
         # Adjust for clean title
-        title_bonus = 1000 if data['clean_title'] == 1 else -2000
-        
+        title_bonus = 1000 if data["clean_title"] == 1 else -2000
+
         final_price = (base_price * fuel_multiplier) + trans_bonus + title_bonus
         return max(final_price, 5000)
+
 
 def predict_future_price(current_price, months_ahead=12, k_rate=None):
     """Projects future price using exponential depreciation model."""
@@ -338,158 +425,254 @@ def predict_future_price(current_price, months_ahead=12, k_rate=None):
     future_price = current_price * math.exp(-yearly * years)
     return float(future_price)
 
+
 # === API Endpoints ===
 
-@ns_prediction.route('/current-price')
+
+@ns_prediction.route("/current-price")
 class CurrentPrice(Resource):
-    @api.doc('get_current_price')
-    @api.expect(reqparse.RequestParser()
-                .add_argument('model_year', type=int, required=True, help='Vehicle manufacturing year (1990-2024)')
-                .add_argument('age', type=int, required=True, help='Vehicle age in years (0-50)')
-                .add_argument('fuel_type', type=str, required=True, help='Fuel type', choices=['Gasoline', 'Diesel', 'Hybrid', 'Electric'])
-                .add_argument('transmission', type=str, required=True, help='Transmission type', choices=['Automatic', 'Manual'])
-                .add_argument('clean_title', type=str, required=True, help='Clean title status', choices=['Yes', 'No']))
+    @api.doc("get_current_price")
+    @api.expect(
+        reqparse.RequestParser()
+        .add_argument(
+            "model_year",
+            type=int,
+            required=True,
+            help="Vehicle manufacturing year (1990-2024)",
+        )
+        .add_argument(
+            "age", type=int, required=True, help="Vehicle age in years (0-50)"
+        )
+        .add_argument(
+            "fuel_type",
+            type=str,
+            required=True,
+            help="Fuel type",
+            choices=["Gasoline", "Diesel", "Hybrid", "Electric"],
+        )
+        .add_argument(
+            "transmission",
+            type=str,
+            required=True,
+            help="Transmission type",
+            choices=["Automatic", "Manual"],
+        )
+        .add_argument(
+            "clean_title",
+            type=str,
+            required=True,
+            help="Clean title status",
+            choices=["Yes", "No"],
+        )
+    )
     @api.marshal_with(current_price_response)
     def get(self):
         """Get current market value prediction for a vehicle"""
         parser = reqparse.RequestParser()
-        parser.add_argument('model_year', type=int, required=True, choices=list(range(1990, 2025)))
-        parser.add_argument('age', type=int, required=True, choices=list(range(0, 51)))
-        parser.add_argument('fuel_type', type=str, required=True, choices=['Gasoline', 'Diesel', 'Hybrid', 'Electric'])
-        parser.add_argument('transmission', type=str, required=True, choices=['Automatic', 'Manual'])
-        parser.add_argument('clean_title', type=str, required=True, choices=['Yes', 'No'])
-        
+        parser.add_argument(
+            "model_year", type=int, required=True, choices=list(range(1990, 2025))
+        )
+        parser.add_argument("age", type=int, required=True, choices=list(range(0, 51)))
+        parser.add_argument(
+            "fuel_type",
+            type=str,
+            required=True,
+            choices=["Gasoline", "Diesel", "Hybrid", "Electric"],
+        )
+        parser.add_argument(
+            "transmission", type=str, required=True, choices=["Automatic", "Manual"]
+        )
+        parser.add_argument(
+            "clean_title", type=str, required=True, choices=["Yes", "No"]
+        )
+
         args = parser.parse_args()
-        
+
         try:
             # Convert Yes/No to 1/0 for ML model
-            clean_title_value = 1 if args['clean_title'] == 'Yes' else 0
-            
+            clean_title_value = 1 if args["clean_title"] == "Yes" else 0
+
             data = {
-                "model_year": args['model_year'],
-                "age": args['age'],
-                "fuel_type": args['fuel_type'],
-                "transmission": args['transmission'],
-                "clean_title": clean_title_value
+                "model_year": args["model_year"],
+                "age": args["age"],
+                "fuel_type": args["fuel_type"],
+                "transmission": args["transmission"],
+                "clean_title": clean_title_value,
             }
-            
+
             pred = predict_price(data)
             return {
                 "datos": {
-                    "model_year": args['model_year'],
-                    "age": args['age'],
-                    "fuel_type": args['fuel_type'],
-                    "transmission": args['transmission'],
-                    "clean_title": args['clean_title']
+                    "model_year": args["model_year"],
+                    "age": args["age"],
+                    "fuel_type": args["fuel_type"],
+                    "transmission": args["transmission"],
+                    "clean_title": args["clean_title"],
                 },
-                "precio_actual_estimado": round(pred, 2)
+                "precio_actual_estimado": round(pred, 2),
             }
         except Exception as e:
             api.abort(400, f"Prediction error: {str(e)}")
 
-@ns_prediction.route('/future-price')
+
+@ns_prediction.route("/future-price")
 class FuturePrice(Resource):
-    @api.doc('get_future_price')
-    @api.expect(reqparse.RequestParser()
-                .add_argument('model_year', type=int, required=True, help='Vehicle manufacturing year (1990-2024)')
-                .add_argument('age', type=int, required=True, help='Vehicle age in years (0-50)')
-                .add_argument('fuel_type', type=str, required=True, help='Fuel type', choices=['Gasoline', 'Diesel', 'Hybrid', 'Electric'])
-                .add_argument('transmission', type=str, required=True, help='Transmission type', choices=['Automatic', 'Manual'])
-                .add_argument('clean_title', type=str, required=True, help='Clean title status', choices=['Yes', 'No'])
-                .add_argument('meses', type=int, required=False, default=12, help='Months ahead for prediction (1-60)'))
+    @api.doc("get_future_price")
+    @api.expect(
+        reqparse.RequestParser()
+        .add_argument(
+            "model_year",
+            type=int,
+            required=True,
+            help="Vehicle manufacturing year (1990-2024)",
+        )
+        .add_argument(
+            "age", type=int, required=True, help="Vehicle age in years (0-50)"
+        )
+        .add_argument(
+            "fuel_type",
+            type=str,
+            required=True,
+            help="Fuel type",
+            choices=["Gasoline", "Diesel", "Hybrid", "Electric"],
+        )
+        .add_argument(
+            "transmission",
+            type=str,
+            required=True,
+            help="Transmission type",
+            choices=["Automatic", "Manual"],
+        )
+        .add_argument(
+            "clean_title",
+            type=str,
+            required=True,
+            help="Clean title status",
+            choices=["Yes", "No"],
+        )
+        .add_argument(
+            "meses",
+            type=int,
+            required=False,
+            default=12,
+            help="Months ahead for prediction (1-60)",
+        )
+    )
     @api.marshal_with(future_price_response)
     def get(self):
         """Get future price prediction for a vehicle"""
         parser = reqparse.RequestParser()
-        parser.add_argument('model_year', type=int, required=True, choices=list(range(1990, 2025)))
-        parser.add_argument('age', type=int, required=True, choices=list(range(0, 51)))
-        parser.add_argument('fuel_type', type=str, required=True, choices=['Gasoline', 'Diesel', 'Hybrid', 'Electric'])
-        parser.add_argument('transmission', type=str, required=True, choices=['Automatic', 'Manual'])
-        parser.add_argument('clean_title', type=str, required=True, choices=['Yes', 'No'])
-        parser.add_argument('meses', type=int, default=12, choices=list(range(1, 61)))
-        
+        parser.add_argument(
+            "model_year", type=int, required=True, choices=list(range(1990, 2025))
+        )
+        parser.add_argument("age", type=int, required=True, choices=list(range(0, 51)))
+        parser.add_argument(
+            "fuel_type",
+            type=str,
+            required=True,
+            choices=["Gasoline", "Diesel", "Hybrid", "Electric"],
+        )
+        parser.add_argument(
+            "transmission", type=str, required=True, choices=["Automatic", "Manual"]
+        )
+        parser.add_argument(
+            "clean_title", type=str, required=True, choices=["Yes", "No"]
+        )
+        parser.add_argument("meses", type=int, default=12, choices=list(range(1, 61)))
+
         args = parser.parse_args()
-        
+
         try:
             # Convert Yes/No to 1/0 for ML model
-            clean_title_value = 1 if args['clean_title'] == 'Yes' else 0
-            
+            clean_title_value = 1 if args["clean_title"] == "Yes" else 0
+
             data = {
-                "model_year": args['model_year'],
-                "age": args['age'],
-                "fuel_type": args['fuel_type'],
-                "transmission": args['transmission'],
-                "clean_title": clean_title_value
+                "model_year": args["model_year"],
+                "age": args["age"],
+                "fuel_type": args["fuel_type"],
+                "transmission": args["transmission"],
+                "clean_title": clean_title_value,
             }
-            
+
             pred_actual = predict_price(data)
-            pred_futura = predict_future_price(pred_actual, months_ahead=args['meses'])
-            
+            pred_futura = predict_future_price(pred_actual, months_ahead=args["meses"])
+
             return {
                 "datos": {
-                    "model_year": args['model_year'],
-                    "age": args['age'],
-                    "fuel_type": args['fuel_type'],
-                    "transmission": args['transmission'],
-                    "clean_title": args['clean_title']
+                    "model_year": args["model_year"],
+                    "age": args["age"],
+                    "fuel_type": args["fuel_type"],
+                    "transmission": args["transmission"],
+                    "clean_title": args["clean_title"],
                 },
-                "meses": args['meses'],
+                "meses": args["meses"],
                 "precio_actual_estimado": round(pred_actual, 2),
-                "precio_estimado_futuro": round(pred_futura, 2)
+                "precio_estimado_futuro": round(pred_futura, 2),
             }
         except Exception as e:
             api.abort(400, f"Prediction error: {str(e)}")
 
-@ns_vehicles.route('/publish')
+
+@ns_vehicles.route("/publish")
 class PublishVehicle(Resource):
-    @api.doc('publish_vehicle')
+    @api.doc("publish_vehicle")
     @api.expect(vehicle_listing_model)
     @api.marshal_with(vehicle_listing_response)
     def post(self):
         """Add a new vehicle listing to the platform"""
         try:
             data = api.payload
-            
+
             # Validate required fields
-            required_fields = ["model_year", "age", "fuel_type", "transmission", "clean_title", "precio"]
+            required_fields = [
+                "model_year",
+                "age",
+                "fuel_type",
+                "transmission",
+                "clean_title",
+                "precio",
+            ]
             if not all(field in data for field in required_fields):
                 api.abort(400, f"Missing required fields: {required_fields}")
-            
+
             # Read existing vehicles
             with open(DB_FILE, "r") as f:
                 vehiculos = json.load(f)
-            
+
             # Generate new ID
             nuevo_id = len(vehiculos) + 1
             data["id"] = nuevo_id
-            
+
             # Save vehicle
             vehiculos.append(data)
             with open(DB_FILE, "w") as f:
                 json.dump(vehiculos, f, indent=4)
-            
+
             # Convert Yes/No to 1/0 for ML model
-            clean_title_value = 1 if data["clean_title"] == 'Yes' else 0
-            
+            clean_title_value = 1 if data["clean_title"] == "Yes" else 0
+
             # Calculate recommended price
-            pred = predict_price({
-                "model_year": data["model_year"],
-                "age": data["age"],
-                "fuel_type": data["fuel_type"],
-                "transmission": data["transmission"],
-                "clean_title": clean_title_value
-            })
-            
+            pred = predict_price(
+                {
+                    "model_year": data["model_year"],
+                    "age": data["age"],
+                    "fuel_type": data["fuel_type"],
+                    "transmission": data["transmission"],
+                    "clean_title": clean_title_value,
+                }
+            )
+
             return {
                 "message": "Vehículo publicado con éxito",
                 "vehiculo_id": nuevo_id,
                 "precio_publicado": data["precio"],
                 "precio_recomendado_modelo": round(pred, 2),
-                "datos": data
+                "datos": data,
             }, 201
-            
+
         except Exception as e:
             api.abort(400, f"Error publishing vehicle: {str(e)}")
 
-if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5004)
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5004)
