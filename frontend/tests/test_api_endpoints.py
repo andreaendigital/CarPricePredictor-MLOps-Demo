@@ -12,7 +12,7 @@ class TestAPIEndpoints(unittest.TestCase):
             "age": 4,
             "fuel_type": "Gasoline",
             "transmission": "Automatic",
-            "clean_title": "Yes"
+            "clean_title": "Yes",
         }
         response = self.client.post("/valoractual", json=test_data)
         self.assertEqual(response.status_code, 200)
@@ -24,7 +24,7 @@ class TestAPIEndpoints(unittest.TestCase):
             "age": 4,
             "fuel_type": "Gasoline",
             "transmission": "Automatic",
-            "clean_title": "Yes"
+            "clean_title": "Yes",
         }
         response = self.client.post("/predictions", json=test_data)
         self.assertEqual(response.status_code, 200)
