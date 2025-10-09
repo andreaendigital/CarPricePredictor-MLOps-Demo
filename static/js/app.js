@@ -3,9 +3,9 @@ class CarPriceAPI {
     USE_FAKE_DATA: false, // Connected to real Swagger API
     PRODUCTION_URL: "https://your-production-server.com",
     ENDPOINTS: {
-      CURRENT_PRICE: "/api/prediction/precio_actual",
-      FUTURE_PRICE: "/api/prediction/prediccion_futura",
-      PUBLISH_VEHICLE: "/api/vehicles/publicar_vehiculo",
+      CURRENT_PRICE: "/prediction/current-price",
+      FUTURE_PRICE: "/prediction/future-price",
+      PUBLISH_VEHICLE: "/vehicles/publish",
     },
   };
 
@@ -72,9 +72,9 @@ class CarPriceAPI {
       // Simulate API delay
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      if (endpoint.includes("/precio_actual")) {
+      if (endpoint.includes("/current-price")) {
         return CarPriceAPI.generateFakeCurrentValue(data);
-      } else if (endpoint.includes("/prediccion_futura")) {
+      } else if (endpoint.includes("/future-price")) {
         return CarPriceAPI.generateFakePrediction(data);
       }
     }
@@ -202,6 +202,8 @@ class CarPriceAPI {
 async function getCurrentValue() {
   try {
     const carData = CarPriceAPI.getFormData();
+    // Convert clean_title from number to string for API
+    carData.clean_title = carData.clean_title === 1 ? "Yes" : "No";
     const response = await CarPriceAPI.makeRequest(
       CarPriceAPI.ENDPOINTS.CURRENT_PRICE,
       carData,
@@ -221,6 +223,8 @@ async function getCurrentValue() {
 async function getPredictions() {
   try {
     const carData = CarPriceAPI.getFormData();
+    // Convert clean_title from number to string for API
+    carData.clean_title = carData.clean_title === 1 ? "Yes" : "No";
     // Add default months for future prediction
     carData.meses = 12;
 
@@ -244,6 +248,8 @@ async function getPredictions() {
 async function publishVehicle() {
   try {
     const carData = CarPriceAPI.getFormData();
+    // Convert clean_title from number back to string for API
+    carData.clean_title = carData.clean_title === 1 ? "Yes" : "No";
     // Add a sample price for publishing
     carData.precio = 25000000;
 
