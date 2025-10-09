@@ -16,7 +16,7 @@ class TestAPIEndpoints(unittest.TestCase):
         }
         response = self.client.post("/valoractual", json=test_data)
         self.assertEqual(response.status_code, 200)
-        self.assertIn("current_value", response.get_json())
+        self.assertIn("current_market_value", response.get_json())
 
     def test_predictions_endpoint(self):
         test_data = {
@@ -28,4 +28,4 @@ class TestAPIEndpoints(unittest.TestCase):
         }
         response = self.client.post("/predictions", json=test_data)
         self.assertEqual(response.status_code, 200)
-        self.assertIn("predictions", response.get_json())
+        self.assertIn("predicted_price", response.get_json())
