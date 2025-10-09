@@ -43,21 +43,27 @@
 ```bash
 cd backend
 pip install -r requirements.txt
-python3 app.py              # Simple API (Port 5002)
+python3 app.py              # Simple API (Port 5002) - Frontend connects here
 # OR
-python3 app_swagger.py      # Professional Swagger API (Port 5004)
+python3 app_swagger.py      # Professional Swagger API (Port 5004) - Documentation only
 ```
 
 ### 🎨 Frontend Setup (Web Interface)
 ```bash
 cd frontend
-pip install -r requirements.txt
+pip install flask
 python3 app.py              # Web interface (Port 3000)
 ```
 
+### 🔗 Frontend-Backend Connection
+- **Frontend** (Port 3000) connects to **Backend** (Port 5002)
+- Start backend first, then frontend for proper API connectivity
+- CORS enabled for cross-origin requests between services
+
 ### 🌐 Access Points
-- **Web Application**: `http://localhost:3000`
-- **API Documentation**: `http://localhost:5004/docs-menu`
+- **Web Application**: `http://localhost:3000` (Main Interface)
+- **Backend API**: `http://localhost:5002` (ML Predictions)
+- **API Documentation**: `http://localhost:5004/docs-menu` (Swagger Only)
 - **Swagger UI**: `http://localhost:5004/docs/`
 - **ReDoc**: `http://localhost:5004/redoc`
 
@@ -153,12 +159,21 @@ curl -X POST http://localhost:5002/publicar_vehiculo \
 
 ## 🚀 Deployment
 
-### Development Environment
+### Development Environment (Recommended)
 ```bash
-# Terminal 1: Backend
+# Terminal 1: Start Backend API (Required for Frontend)
+cd backend && python3 app.py
+
+# Terminal 2: Start Frontend Web Interface
+cd frontend && python3 app.py
+```
+
+### Alternative: Documentation Mode
+```bash
+# Terminal 1: Start Swagger Documentation Server
 cd backend && python3 app_swagger.py
 
-# Terminal 2: Frontend  
+# Terminal 2: Start Frontend (will need port 5002 backend for API calls)
 cd frontend && python3 app.py
 ```
 
@@ -200,9 +215,9 @@ cd frontend && python3 app.py
 ## 🎉 Getting Started
 
 1. **Clone Repository**: `git clone [repository-url]`
-2. **Start Backend**: `cd backend && python3 app_swagger.py`
-3. **Start Frontend**: `cd frontend && python3 app.py`
+2. **Start Backend API**: `cd backend && python3 app.py` (Port 5002)
+3. **Start Frontend**: `cd frontend && python3 app.py` (Port 3000)
 4. **Access Application**: Visit `http://localhost:3000`
-5. **Explore API**: Visit `http://localhost:5004/docs-menu`
+5. **Optional - API Docs**: `cd backend && python3 app_swagger.py` then visit `http://localhost:5004/docs-menu`
 
 **🚀 Ready for production deployment and enterprise integration!**
