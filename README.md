@@ -157,6 +157,116 @@ curl -X POST http://localhost:5002/publicar_vehiculo \
 - **Code Quality** - Professional coding standards
 - **Documentation** - Extensive technical documentation
 
+## 🧪 Testing Strategy
+
+### Test Suite Overview
+Our comprehensive testing strategy ensures code quality and reliability across all components:
+
+#### **Backend Tests**
+- **Location**: `tests/test_backend.py`
+- **Coverage**: ML API endpoints, model predictions, error handling
+- **Framework**: pytest with coverage reporting
+- **Command**: `cd backend && python -m pytest ../tests/test_backend.py -v --cov=.`
+
+#### **Frontend Tests**
+- **API Endpoint Tests**: `frontend/tests/test_api_endpoints.py`
+  - Tests POST `/valoractual` and `/predictions` endpoints
+  - Validates JSON response structure and data types
+  - Ensures proper error handling
+- **Logic Unit Tests**: `frontend/tests/test_logic_unit.py`
+  - Tests business logic functions in isolation
+  - Validates price calculation algorithms
+  - Tests data processing functions
+- **Command**: `cd frontend && python -m pytest tests/ -v --cov=.`
+
+#### **Integration Tests**
+- **Location**: `tests/test_integration.py`
+- **Purpose**: End-to-end testing with real services
+- **Coverage**: 
+  - Backend service health checks (Port 5002)
+  - Frontend service health checks (Port 3000)
+  - Complete prediction workflow testing
+  - CORS functionality validation
+- **Dependencies**: Requires `requests` library
+- **Command**: `python -m pytest tests/test_integration.py -v`
+
+### Code Quality Tools
+- **Black**: Python code formatting (`black --check backend/ frontend/`)
+- **Flake8**: Linting and style checking
+- **pytest-cov**: Test coverage reporting
+- **Coverage Reports**: XML format for CI/CD integration
+
+## 🚀 CI/CD Pipeline
+
+### GitHub Actions Workflow
+Our automated pipeline ensures code quality and enables continuous deployment:
+
+#### **Pipeline Stages**
+
+**1. 🧪 Test & Quality Stage**
+- **Triggers**: Push to `main`, `develop`, `feature/*`, `SCRUM-*` branches
+- **Matrix Testing**: Python 3.9 and 3.11
+- **Dependencies**: 
+  ```bash
+  pip install flake8 pytest pytest-cov black requests
+  pip install -r backend/requirements.txt
+  pip install -r frontend/requirements.txt
+  ```
+- **Quality Checks**:
+  - Code formatting validation with Black
+  - Linting with Flake8 (complexity max 10, line length 127)
+  - Backend unit tests with coverage
+  - Frontend unit tests with coverage
+  - Integration tests with service health checks
+
+**2. 🐳 Build Images Stage** *(Currently Disabled)*
+- **Purpose**: Docker containerization for deployment
+- **Images**: Backend and Frontend containers
+- **Registry**: GitHub Container Registry (ghcr.io)
+- **Status**: Temporarily disabled due to organization permissions
+
+**3. 🚀 Deploy to Development**
+- **Triggers**: `develop` branch or `SCRUM-*` branches
+- **Environment**: Development staging
+- **Purpose**: Testing new features before production
+- **Dependencies**: Requires successful test and build stages
+
+**4. 🌟 Deploy to Production**
+- **Triggers**: Only `main` branch
+- **Environment**: Production
+- **Purpose**: Live application deployment
+- **Requirements**: All tests must pass, manual approval required
+
+#### **Pipeline Configuration**
+```yaml
+name: 🚗 Car Price Prediction CI/CD
+triggers: [main, develop, feature/*, SCRUM-*]
+matrix: [Python 3.9, Python 3.11]
+stages: [Test & Quality → Build → Deploy]
+```
+
+#### **Test Execution Flow**
+1. **Setup Environment**: Install Python dependencies
+2. **Code Quality**: Black formatting + Flake8 linting
+3. **Backend Testing**: ML API and model validation
+4. **Frontend Testing**: UI components and API integration
+5. **Integration Testing**: End-to-end workflow validation
+6. **Coverage Reporting**: Generate XML coverage reports
+7. **Deployment**: Automatic deployment based on branch
+
+### Branch-Based Deployment Strategy
+- **SCRUM-90** (Current) → Development Environment
+- **develop** → Development Environment  
+- **main** → Production Environment
+- **feature/** → Development Environment (on push)
+
+### Quality Gates
+- ✅ All tests must pass (Backend, Frontend, Integration)
+- ✅ Code formatting must comply with Black standards
+- ✅ Linting must pass Flake8 checks
+- ✅ Test coverage reports generated
+- ✅ No critical security vulnerabilities
+
 ## 🚀 Deployment
 
 ### Development Environment (Recommended)
@@ -194,8 +304,12 @@ cd frontend && python3 app.py
 - [x] Future price forecasting
 - [x] Vehicle marketplace functionality
 - [x] Professional UI/UX design
-- [x] Comprehensive testing suite
+- [x] Comprehensive testing suite (Unit + Integration + E2E)
 - [x] CORS-enabled API architecture
+- [x] Automated CI/CD pipeline with GitHub Actions
+- [x] Multi-environment deployment (Dev/Prod)
+- [x] Code quality automation (Black, Flake8, Coverage)
+- [x] Branch-based deployment strategy
 
 ### 🎯 Business Impact
 - **Reduced Development Time** - Unified architecture eliminates branch switching

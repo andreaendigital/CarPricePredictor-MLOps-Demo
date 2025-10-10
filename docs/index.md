@@ -1,148 +1,70 @@
-# 🚗 Car Price Prediction Platform
+# Car Price Prediction Platform
 
-## Enterprise MLOps Solution for Automotive Price Prediction
+**Full-stack MLOps platform** for automotive price prediction with XGBoost machine learning.
 
-Welcome to the **Car Price Prediction Platform** - a professional full-stack machine learning platform designed for automotive price prediction and vehicle marketplace management. Built with enterprise-grade architecture, comprehensive API documentation, and modern web technologies.
+## 🎯 Overview
 
-## 🎯 Business Value
+Professional ML platform featuring:
+- Real-time vehicle price predictions
+- Future price forecasting with depreciation modeling
+- Modern web interface with 3D animations
+- Enterprise-grade API documentation
 
-<div class="grid cards" markdown>
-
--   :material-clock-fast:{ .lg .middle } **Real-time ML Predictions**
-
-    ---
-
-    Instant vehicle valuations using XGBoost algorithms with sub-second response times
-
--   :material-chart-line:{ .lg .middle } **Future Price Forecasting**
-
-    ---
-
-    AI-powered depreciation modeling for investment decisions and market analysis
-
--   :material-store:{ .lg .middle } **Marketplace Integration**
-
-    ---
-
-    Complete vehicle listing and price recommendation system for dealers
-
--   :material-file-document:{ .lg .middle } **Professional Documentation**
-
-    ---
-
-    Multiple API documentation formats for different stakeholders and use cases
-
-</div>
-
-## 🏗️ Architecture Overview
-
-The platform follows a microservices architecture with clear separation of concerns:
+## 🏗️ Architecture
 
 ```mermaid
 graph TB
-    A[Web Interface<br/>Port 3000] --> B[Backend API<br/>Port 5002]
-    B --> C[XGBoost Model]
-    B --> D[Data Storage]
-    E[Documentation<br/>Port 5004] --> F[Swagger UI]
-    E --> G[ReDoc]
-    E --> H[API Specs]
+    A[🎨 Frontend<br/>Port 3000] --> B[🚀 Backend API<br/>Port 5002]
+    A -.-> C[📚 Documentation<br/>Port 5004]
 ```
+
+| Service | Technology | Purpose |
+|---------|------------|---------|
+| **Frontend** | Flask + CSS3 | User interface |
+| **Backend** | Flask + XGBoost | ML predictions |
+| **Docs** | Swagger + ReDoc | API documentation |
 
 ## 🚀 Quick Start
 
-Get started with the platform in minutes:
+```bash
+git clone https://github.com/andreaendigital/CarPricePredictor-MLOps-Demo.git
+cd CarPricePredictor-MLOps-Demo
+bash start-local.sh
+```
 
-=== "Local Development"
+**Access:**
+- Web App: [localhost:3000](http://localhost:3000)
+- API: [localhost:5002](http://localhost:5002)
+- Docs: [localhost:5004](http://localhost:5004)
 
-    ```bash
-    # Clone the repository
-    git clone https://github.com/andreaendigital/CarPricePredictor-MLOps-Demo.git
-    cd CarPricePredictor-MLOps-Demo
+## 📋 Features
 
-    # Start all services
-    bash start-local.sh
-    ```
+### Frontend
+- 3D car animations
+- Real-time predictions
+- Responsive design
+- Form validation
 
-=== "Docker"
+### Backend
+- XGBoost ML model
+- RESTful API
+- CORS support
+- Fallback calculations
 
-    ```bash
-    # Build and run with Docker
-    docker-compose up -d
-    ```
+### Quality
+- Automated testing (Unit + Integration)
+- CI/CD with GitHub Actions
+- Code formatting (Black + Flake8)
+- Multiple documentation formats
 
-=== "Manual Setup"
+## 🌟 Navigation
 
-    ```bash
-    # Backend API
-    cd backend && python3 app.py
-
-    # Frontend (new terminal)
-    cd frontend && python3 app.py
-    ```
-
-## 📊 Key Features
-
-### ✅ Completed Features
-
-- [x] **Professional full-stack architecture**
-- [x] **ML model integration with XGBoost**
-- [x] **Multiple API documentation formats**
-- [x] **Responsive web interface**
-- [x] **Real-time price predictions**
-- [x] **Future price forecasting**
-- [x] **Vehicle marketplace functionality**
-- [x] **Comprehensive testing suite**
-- [x] **Automated CI/CD pipeline**
-- [x] **Multi-environment deployment**
-
-## 🌐 Access Points
-
-| Service | URL | Description |
-|---------|-----|-------------|
-| **Web Application** | `http://localhost:3000` | Main user interface |
-| **Backend API** | `http://localhost:5002` | ML prediction endpoints |
-| **API Documentation** | `http://localhost:5004` | Interactive API docs |
-| **This Documentation** | [GitHub Pages](https://andreaendigital.github.io/CarPricePredictor-MLOps-Demo/) | Comprehensive guides |
-
-## 🛠️ Technology Stack
-
-<div class="grid cards" markdown>
-
--   :material-language-python:{ .lg .middle } **Backend**
-
-    ---
-
-    Flask + XGBoost + Swagger/OpenAPI
-
--   :material-web:{ .lg .middle } **Frontend**
-
-    ---
-
-    HTML5 + CSS3 + JavaScript + Jinja2
-
--   :material-test-tube:{ .lg .middle } **Testing**
-
-    ---
-
-    pytest + Coverage + Integration Tests
-
--   :material-rocket-launch:{ .lg .middle } **DevOps**
-
-    ---
-
-    GitHub Actions + Docker + Multi-env Deployment
-
-</div>
-
-## 👥 Development Team
-
-**Project Lead**: Jose Rubio  
-**Architecture**: Full-stack MLOps solution  
-**Methodology**: SCRUM/Agile development  
-**Quality**: Enterprise-grade standards
+- **[Quick Start](getting-started/quick-start.md)** - Setup in minutes
+- **[Architecture](architecture/overview.md)** - System design
+- **[API Docs](api/endpoints.md)** - ML endpoints
+- **[Development](development/setup.md)** - Dev environment
+- **[Deployment](deployment/production.md)** - Production setup
 
 ---
 
-!!! tip "Ready to get started?"
-    
-    Check out our [Quick Start Guide](getting-started/quick-start.md) to begin using the platform, or explore the [API Documentation](api/endpoints.md) for integration details.
+**Project Lead**: Jose Rubio | **Methodology**: SCRUM/Agile | **Quality**: Enterprise-grade

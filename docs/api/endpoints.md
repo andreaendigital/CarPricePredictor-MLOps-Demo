@@ -1,50 +1,41 @@
 # API Endpoints
 
-Complete reference for all available API endpoints in the Car Price Prediction Platform.
+Complete reference for the Car Price Prediction Platform REST API.
 
-## Base URLs
+## 🌐 Base URL
 
-| Environment | Base URL | Description |
-|-------------|----------|-------------|
-| **Local Development** | `http://localhost:5002` | Backend API |
-| **Documentation** | `http://localhost:5004` | Interactive docs |
+- **Development**: `http://localhost:5002`
+- **Production**: `https://your-production-server.com`
 
-## Authentication
+## 🔍 Price Prediction Endpoints
 
-Currently, the API does not require authentication. All endpoints are publicly accessible for development purposes.
+### Current Price Prediction
 
-!!! warning "Production Note"
-    In production environments, implement proper authentication and rate limiting.
+**GET** `/precio_actual`
 
-## Price Prediction Endpoints
+Get current market valuation for a vehicle.
 
-### Get Current Price
+#### Parameters
 
-Retrieve the current market value estimation for a vehicle.
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `model_year` | integer | ✅ | Vehicle model year (e.g., 2020) |
+| `age` | integer | ✅ | Vehicle age in years |
+| `fuel_type` | string | ✅ | Fuel type: "Gasoline", "Diesel", "Electric", "Hybrid" |
+| `transmission` | string | ✅ | Transmission: "Automatic", "Manual" |
+| `clean_title` | integer | ✅ | Clean title: 1 (yes), 0 (no) |
 
-**Endpoint:** `GET /precio_actual`
-
-**Parameters:**
-
-| Parameter | Type | Required | Description | Example |
-|-----------|------|----------|-------------|---------|
-| `model_year` | integer | Yes | Vehicle model year | `2020` |
-| `age` | integer | Yes | Vehicle age in years | `4` |
-| `fuel_type` | string | Yes | Fuel type | `Gasoline` |
-| `transmission` | string | Yes | Transmission type | `Automatic` |
-| `clean_title` | integer | Yes | Clean title (1=Yes, 0=No) | `1` |
-
-**Example Request:**
+#### Example Request
 
 ```bash
 curl "http://localhost:5002/precio_actual?model_year=2020&age=4&fuel_type=Gasoline&transmission=Automatic&clean_title=1"
 ```
 
-**Example Response:**
+#### Example Response
 
 ```json
 {
-  "precio_actual_estimado": 25000,
+  "precio_actual_estimado": 25000000,
   "detalles_vehiculo": {
     "model_year": 2020,
     "age": 4,
@@ -53,37 +44,38 @@ curl "http://localhost:5002/precio_actual?model_year=2020&age=4&fuel_type=Gasoli
     "clean_title": 1
   },
   "timestamp": "2024-01-01T12:00:00Z",
-  "modelo_utilizado": "xgboost_v1.0"
+  "modelo_usado": "XGBoost"
 }
 ```
 
-### Get Future Price Prediction
+### Future Price Prediction
 
-Predict future vehicle value based on depreciation modeling.
+**GET** `/prediccion_futura`
 
-**Endpoint:** `GET /prediccion_futura`
+Predict future vehicle value with depreciation modeling.
 
-**Parameters:**
+#### Parameters
 
-All parameters from `/precio_actual` plus:
+Same as current price prediction, plus:
 
-| Parameter | Type | Required | Description | Example |
-|-----------|------|----------|-------------|---------|
-| `meses` | integer | Yes | Months into the future | `12` |
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `meses` | integer | ✅ | Number of months in the future (1-60) |
 
-**Example Request:**
+#### Example Request
 
 ```bash
 curl "http://localhost:5002/prediccion_futura?model_year=2020&age=4&fuel_type=Gasoline&transmission=Automatic&clean_title=1&meses=12"
 ```
 
-**Example Response:**
+#### Example Response
 
 ```json
 {
-  "precio_futuro_estimado": 22000,
-  "precio_actual": 25000,
-  "depreciacion_estimada": 3000,
+  "precio_futuro_estimado": 22500000,
+  "precio_actual_estimado": 25000000,
+  "depreciacion_estimada": 2500000,
+  "porcentaje_depreciacion": 10.0,
   "meses_proyeccion": 12,
   "detalles_vehiculo": {
     "model_year": 2020,
@@ -96,17 +88,13 @@ curl "http://localhost:5002/prediccion_futura?model_year=2020&age=4&fuel_type=Ga
 }
 ```
 
-## Vehicle Management Endpoints
+### Vehicle Publishing
 
-### Publish Vehicle
+**POST** `/publicar_vehiculo`
 
-Add a vehicle to the marketplace with pricing information.
+Publish a vehicle to the marketplace with price recommendation.
 
-**Endpoint:** `POST /publicar_vehiculo`
-
-**Content-Type:** `application/json`
-
-**Request Body:**
+#### Request Body
 
 ```json
 {
@@ -115,13 +103,11 @@ Add a vehicle to the marketplace with pricing information.
   "fuel_type": "Gasoline",
   "transmission": "Automatic",
   "clean_title": 1,
-  "precio": 25000000,
-  "descripcion": "Excellent condition vehicle",
-  "contacto": "dealer@example.com"
+  "precio": 25000000
 }
 ```
 
-**Example Request:**
+#### Example Request
 
 ```bash
 curl -X POST http://localhost:5002/publicar_vehiculo \
@@ -136,127 +122,90 @@ curl -X POST http://localhost:5002/publicar_vehiculo \
   }'
 ```
 
-**Example Response:**
+#### Example Response
 
 ```json
 {
   "mensaje": "Vehículo publicado exitosamente",
-  "id_publicacion": "vh_001",
-  "precio_sugerido": 25000,
-  "diferencia_precio": 24975000,
-  "timestamp": "2024-01-01T12:00:00Z"
-}
-```
-
-## Frontend API Endpoints
-
-These endpoints are used by the frontend application:
-
-### Current Value (Frontend)
-
-**Endpoint:** `POST /valoractual`
-
-**Content-Type:** `application/json`
-
-**Request Body:**
-
-```json
-{
-  "model_year": 2020,
-  "age": 4,
-  "fuel_type": "Gasoline",
-  "transmission": "Automatic",
-  "clean_title": "Yes"
-}
-```
-
-**Response:**
-
-```json
-{
-  "current_market_value": 14800,
-  "car_details": {
+  "vehiculo_id": "vh_1704110400_abc123",
+  "precio_recomendado": 24800000,
+  "diferencia_precio": 200000,
+  "recomendacion": "El precio está 0.8% por encima del valor estimado",
+  "detalles_vehiculo": {
     "model_year": 2020,
     "age": 4,
     "fuel_type": "Gasoline",
     "transmission": "Automatic",
-    "clean_title": "Yes"
+    "clean_title": 1,
+    "precio": 25000000
   },
   "timestamp": "2024-01-01T12:00:00Z"
 }
 ```
 
-### Predictions (Frontend)
+## 📊 Response Codes
 
-**Endpoint:** `POST /predictions`
+| Code | Status | Description |
+|------|--------|-------------|
+| 200 | OK | Request successful |
+| 400 | Bad Request | Missing or invalid parameters |
+| 500 | Internal Server Error | Server processing error |
 
-**Content-Type:** `application/json`
-
-**Request Body:**
-
-```json
-{
-  "model_year": 2020,
-  "age": 4,
-  "fuel_type": "Gasoline",
-  "transmission": "Automatic",
-  "clean_title": "Yes"
-}
-```
-
-**Response:**
-
-```json
-{
-  "predicted_price": 21000,
-  "input_features": {
-    "model_year": 2020,
-    "age": 4,
-    "fuel_type": "Gasoline",
-    "transmission": "Automatic",
-    "clean_title": "Yes"
-  },
-  "model": "used_cars_model"
-}
-```
-
-## Error Handling
-
-### HTTP Status Codes
-
-| Code | Description | Example |
-|------|-------------|---------|
-| `200` | Success | Request completed successfully |
-| `400` | Bad Request | Missing required parameters |
-| `404` | Not Found | Endpoint not found |
-| `500` | Internal Server Error | Server processing error |
+## 🔧 Error Handling
 
 ### Error Response Format
 
 ```json
 {
-  "error": "Missing required parameter: model_year",
-  "code": 400,
+  "error": "Error description",
+  "codigo": "ERROR_CODE",
   "timestamp": "2024-01-01T12:00:00Z"
 }
 ```
 
-## Rate Limiting
+### Common Errors
 
-Currently no rate limiting is implemented. In production:
+| Error Code | Description | Solution |
+|------------|-------------|----------|
+| `PARAMETROS_FALTANTES` | Missing required parameters | Check all required fields |
+| `VALOR_INVALIDO` | Invalid parameter value | Verify parameter formats |
+| `MODELO_NO_DISPONIBLE` | ML model unavailable | Using fallback calculations |
 
-- **Rate Limit**: 100 requests per minute per IP
-- **Burst Limit**: 10 requests per second
-- **Headers**: `X-RateLimit-Remaining`, `X-RateLimit-Reset`
+## 🧪 Testing the API
 
-## Interactive Documentation
+### Health Check
 
-For hands-on API testing, visit:
+```bash
+curl http://localhost:5002/
+```
+
+### Parameter Validation
+
+```bash
+# Missing parameters (400 error)
+curl "http://localhost:5002/precio_actual"
+
+# Invalid fuel type (400 error)
+curl "http://localhost:5002/precio_actual?model_year=2020&age=4&fuel_type=InvalidType&transmission=Automatic&clean_title=1"
+```
+
+## 📚 Interactive Documentation
+
+Access interactive API documentation:
 
 - **Swagger UI**: [http://localhost:5004/docs/](http://localhost:5004/docs/)
 - **ReDoc**: [http://localhost:5004/redoc](http://localhost:5004/redoc)
-- **API Menu**: [http://localhost:5004/docs-menu](http://localhost:5004/docs-menu)
+- **Documentation Menu**: [http://localhost:5004/docs-menu](http://localhost:5004/docs-menu)
 
-!!! tip "API Testing"
-    
-    Use the interactive documentation to test endpoints directly in your browser with real data.
+## 🔒 CORS Configuration
+
+The API supports cross-origin requests from:
+- `http://localhost:3000` (Frontend)
+- Development environments
+
+## 📈 Rate Limiting
+
+Currently no rate limiting is implemented. For production deployment, consider:
+- Request rate limiting per IP
+- API key authentication
+- Usage quotas per user
