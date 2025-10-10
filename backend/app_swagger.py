@@ -24,6 +24,12 @@ api = Api(
 
 
 # Professional Documentation Routes
+@app.route("/")
+def index():
+    """Redirect to documentation menu"""
+    from flask import redirect
+    return redirect("/docs-menu")
+
 @app.route("/redoc")
 def redoc():
     """ReDoc - Professional dark theme documentation"""
