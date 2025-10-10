@@ -6,7 +6,8 @@ Automated testing, quality checks, and deployment pipeline using GitHub Actions.
 
 Our CI/CD pipeline ensures code quality and enables continuous deployment across multiple environments.
 
-![CI/CD Pipeline](../assets/images/pipeline-full.png)
+<img src="1.png" alt="CI/CD Pipeline" style="max-width: 100%; height: auto;">
+
 *Complete CI/CD Pipeline - Testing, Quality Checks, and Multi-Environment Deployment*
 
 ## 📋 Pipeline Stages
@@ -56,7 +57,8 @@ Our CI/CD pipeline ensures code quality and enables continuous deployment across
 - **Environment**: Production
 - **Requirements**: All tests pass, manual approval
 
-![Documentation Pipeline](../assets/images/pipeline-docs.png)
+<img src="2.png" alt="Documentation Pipeline" style="max-width: 100%; height: auto;">
+
 *Documentation Deployment Pipeline - Automated MkDocs Site Generation*
 
 ## 🔧 Configuration

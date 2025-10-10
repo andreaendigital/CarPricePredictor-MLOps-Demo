@@ -165,6 +165,9 @@ curl -X GET "http://localhost:5002/precio_actual?model_year=2020&age=4&fuel_type
 
 ### :material-web: **Web Interface Test**
 
+![Frontend Backend Integration](../assets/images/3.jpg)
+*Live Demo: Frontend and Backend Working Together*
+
 1. **Navigate** to [localhost:3000](http://localhost:3000)
 2. **Fill** the vehicle prediction form:
    - Model Year: `2020`

@@ -64,6 +64,9 @@ tags:
 
 ## :material-chart-line: **Real-Time Market Intelligence**
 
+![Platform Integration Demo](assets/images/3.jpg)
+*Real-time Frontend-Backend Integration: Live ML Predictions in Action*
+
 ```mermaid
 graph TB
     subgraph "AI Processing Layer"
@@ -137,6 +140,9 @@ graph TB
 - :material-web: **Web Dashboard**: [localhost:3000](http://localhost:3000)
 - :material-api: **ML API Gateway**: [localhost:5002](http://localhost:5002)
 - :material-book-open-variant: **API Documentation**: [localhost:5004](http://localhost:5004)
+
+![Platform Demo](assets/images/3.jpg)
+*AutoML Intelligence Platform - Frontend and Backend Integration Demo*
 
 ---
 
